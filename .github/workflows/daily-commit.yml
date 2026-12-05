@@ -23,6 +23,12 @@ jobs:
           /tmp/venv/bin/pip install --upgrade pip
           /tmp/venv/bin/pip install -U google-genai
 
+      - name: Configure git and sync latest changes
+        run: |
+          git config user.name "Pavitra Kanetkar"
+          git config user.email "1067815+elex07@users.noreply.github.com"
+          git pull --rebase
+
       - name: Run daily generator script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -33,13 +39,14 @@ jobs:
 
       - name: Commit and push changes
         run: |
-          git config user.name "Pavitra Kanetkar"
-          git config user.email "1067815+elex07@users.noreply.github.com"
-          git pull --rebase
           if [ -n "$(git status --porcelain)" ]; then
-            git add .
-            git commit -m "Daily generated update"
-            git push
+           if [ -z "${GENERATED_COMMIT_MSG:-}" ]; then
+             echo "Error: GENERATED_COMMIT_MSG is empty." >&2
+             exit 1
+           fi
+           git add .
+           git commit -m "$GENERATED_COMMIT_MSG"
+           git push
           else
-            echo "No changes to commit."
+           echo "No changes to commit."
           fi
