@@ -1,0 +1,27 @@
+networking/subnets/private_subnets.tf|Create Two Private subnets for application workloads
+networking/routing/nat_gateway.tf|Create A NAT gateway for private subnet egress
+networking/routing/route_tables.tf|Create Custom Route tables for public and private tiers
+networking/security/security_groups.tf|Create Web And app security groups with least privilege
+networking/security/network_acls.tf|Create Stateless Network ACLs for subnet boundaries
+networking/dns/private_dns.tf|Create Private Route53 hosted zone for internal services
+networking/endpoints/s3_endpoint.tf|Create Gateway VPC endpoint for Amazon S3 access
+compute/ec2/web_instance.tf|Create An EC2 instance for web tier testing
+compute/ec2/key_pair.tf|Create An SSH key pair for instance access
+compute/autoscaling/launch_template.tf|Create A Launch template with user data bootstrap
+compute/autoscaling/asg.tf|Create An Auto scaling group across two zones
+compute/loadbalancer/alb.tf|Create An Application load balancer with HTTP listener
+compute/loadbalancer/target_group.tf|Create A Target group with health check settings
+storage/s3/app_bucket.tf|Create An S3 bucket with versioning and encryption
+storage/s3/lifecycle_policy.tf|Create Lifecycle Rules to move old objects to Glacier
+storage/ebs/extra_volume.tf|Create An Encrypted EBS volume for persistent data
+storage/efs/shared_filesystem.tf|Create An EFS file system with mount targets
+storage/backup/aws_backup.tf|Create A Backup plan for daily EBS snapshots
+database/rds/postgres_db.tf|Create A PostgreSQL RDS instance in private subnets
+database/rds/db_subnet_group.tf|Create A DB subnet group across private zones
+database/rds/parameter_group.tf|Create A Custom parameter group for database tuning
+database/redis/elasticache_cluster.tf|Create A Redis ElastiCache replication group for caching
+iam/roles/ec2_role.tf|Create An IAM role and instance profile for EC2
+iam/policies/s3_read_policy.tf|Create A Least-privilege IAM policy for read access
+iam/users/deploy_user.tf|Create A Restricted IAM user for deployment automation
+monitoring/cloudwatch/alarms.tf|Create CPU And status check CloudWatch alarms
+monitoring/notifications/sns_alerts.tf|Create An SNS topic for operational alert notifications

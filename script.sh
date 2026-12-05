@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LIST_FILE="list.txt"
+GEN_SCRIPT="scripts/tfgen.py"
+VENV_PY="${VENV_BIN:-/tmp/venv/bin}/python3"
+MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
+
+if [[ -z "${GEMINI_API_KEY:-}" ]]; then
+  echo "Error: GEMINI_API_KEY is not set." >&2
+  exit 1
+fi
+
+if [[ ! -f "$LIST_FILE" ]]; then
+  echo "No $LIST_FILE found; skipping."
+  exit 0
+fi
+
+# Read first non-empty line
+FIRST_LINE=""
+while IFS= read -r line || [[ -n "$line" ]]; do
+  trimmed="${line#"${line%%[![:space:]]*}"}"
+  trimmed="${trimmed%"${trimmed##*[![:space:]]}"}"
+  if [[ -n "$trimmed" ]]; then
+    FIRST_LINE="$trimmed"
+    break
+  fi
+done < "$LIST_FILE"
+
+if [[ -z "$FIRST_LINE" ]]; then
+  echo "$LIST_FILE is empty; nothing to generate."
+  exit 0
+fi
+
+TARGET_FILE="${FIRST_LINE%%|*}"
+PROMPT="${FIRST_LINE#*|}"
+
+if [[ -z "$TARGET_FILE" || -z "$PROMPT" || "$TARGET_FILE" == "$FIRST_LINE" ]]; then
+  echo "Error: malformed line in $LIST_FILE: $FIRST_LINE" >&2
+  exit 1
+fi
+
+mkdir -p "$(dirname "$TARGET_FILE")"
+
+# Run the Python generator script
+"$VENV_PY" "$GEN_SCRIPT" "$PROMPT" -m "$MODEL" -o "$TARGET_FILE"
+
+# Remove the first consumed line from list.txt
+tail -n +2 "$LIST_FILE" > "${LIST_FILE}.tmp"
+mv "${LIST_FILE}.tmp" "$LIST_FILE"
+
+# Derive commit message starting from word 2 (strip leading "Create " if present)
+COMMIT_MSG="$PROMPT"
+if [[ "$COMMIT_MSG" == Create\ * ]]; then
+  COMMIT_MSG="${COMMIT_MSG#Create }"
+fi
+
+export GENERATED_COMMIT_MSG="$COMMIT_MSG"
+echo "Generated $TARGET_FILE with commit message: $COMMIT_MSG"
