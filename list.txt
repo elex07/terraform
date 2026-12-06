@@ -25,3 +25,33 @@ iam/policies/s3_read_policy.tf|Create A Least-privilege IAM policy for read acce
 iam/users/deploy_user.tf|Create A Restricted IAM user for deployment automation
 monitoring/cloudwatch/alarms.tf|Create CPU And status check CloudWatch alarms
 monitoring/notifications/sns_alerts.tf|Create An SNS topic for operational alert notifications
+compute/ec2/spot_fleet.tf|Create An EC2 spot fleet for cost-optimized worker capacity
+compute/ec2/placement_group.tf|Create A Cluster placement group for low-latency node communication
+compute/loadbalancer/nlb.tf|Create A Network load balancer for high-throughput TCP traffic
+compute/loadbalancer/listener_rules.tf|Create Path Based routing rules on an application load balancer
+networking/transit/transit_gateway.tf|Create A Transit gateway connecting multiple VPCs centrally
+networking/peering/vpc_peering.tf|Create A VPC peering connection between two private networks
+networking/vpn/site_to_site_vpn.tf|Create A Site to site VPN connection to an on-premises gateway
+networking/dns/public_zone.tf|Create A Public Route53 hosted zone with an alias record
+networking/endpoints/interface_endpoints.tf|Create Interface VPC endpoints for AWS Systems Manager access
+storage/s3/bucket_policy.tf|Create A Bucket policy enforcing HTTPS-only transport access
+storage/s3/replication_rule.tf|Create Cross Region replication configuration for an S3 bucket
+storage/ebs/snapshot_lifecycle.tf|Create Data Lifecycle Manager policy for automated EBS snapshots
+storage/efs/access_point.tf|Create An EFS access point with POSIX user identity settings
+database/rds/read_replica.tf|Create A Read replica for scaling database read queries
+database/rds/subnet_option_group.tf|Create An Option group with custom database engine settings
+database/dynamodb/app_table.tf|Create A DynamoDB table with pay-per-request billing and streams
+database/redis/parameter_group.tf|Create A Redis parameter group for cache eviction tuning
+iam/roles/ecs_task_role.tf|Create An IAM role for ECS tasks with scoped permissions
+iam/policies/kms_usage_policy.tf|Create An IAM policy granting encrypt and decrypt rights on a KMS key
+iam/groups/developers_group.tf|Create An IAM group with read-only audit permissions
+security/kms/app_cmk.tf|Create A Customer managed KMS key with automatic annual rotation
+security/secretsmanager/db_secret.tf|Create A Secrets Manager secret with a generated database password
+security/ssm/app_parameters.tf|Create SSM Parameter Store entries for application configuration
+security/waf/web_acl.tf|Create A WAFv2 web ACL with rate-limiting and managed rules
+containers/ecr/app_repository.tf|Create An ECR repository with image scanning on push enabled
+containers/ecs/fargate_cluster.tf|Create An ECS cluster configured for Fargate serverless tasks
+containers/ecs/service_taskdef.tf|Create An ECS Fargate task definition and service with health checks
+serverless/lambda/event_processor.tf|Create A Lambda function with an IAM execution role and log group
+observability/cloudwatch/dashboard.tf|Create A CloudWatch dashboard tracking compute and database metrics
+observability/cloudtrail/audit_trail.tf|Create A CloudTrail trail logging management events to S3
