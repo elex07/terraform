@@ -2,7 +2,7 @@ name: Daily Generated Commit
 
 on:
   schedule:
-    - cron: "02 11 * * *"   # Adjust hour/minute per repo (UTC)
+    - cron: "13,37 * * * *"   # Adjust hour/minute per repo (UTC)
   workflow_dispatch:       # Allows manual "Run workflow" testing from the Actions tab
 
 permissions:
