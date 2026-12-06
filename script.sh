@@ -66,6 +66,7 @@ fi
 export GENERATED_COMMIT_MSG="$COMMIT_MSG"
 if [[ -n "${GITHUB_ENV:-}" ]]; then
   printf 'GENERATED_COMMIT_MSG=%s\n' "$COMMIT_MSG" >> "$GITHUB_ENV"
+  printf 'SHOULD_COMMIT=1\n' >> "$GITHUB_ENV"
 fi
 
 echo "Generated $TARGET_FILE with commit message: $COMMIT_MSG"
