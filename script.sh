@@ -6,6 +6,14 @@ GEN_SCRIPT="scripts/tfgen.py"
 VENV_PY="${VENV_BIN:-/tmp/venv/bin}/python3"
 MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"
 
+# Check if a commit already exists today (UTC). Use TZ="Asia/Kolkata" instead if you prefer IST day boundaries.
+TODAY_DATE="$(date -u +%F)"
+LAST_COMMIT_DATE="$(git log -1 --format=%cs 2>/dev/null || true)"
+if [[ -n "$LAST_COMMIT_DATE" && "$LAST_COMMIT_DATE" == "$TODAY_DATE" ]]; then
+  echo "Commit already exists for $TODAY_DATE; skipping."
+  exit 0
+fi
+
 if [[ -z "${GEMINI_API_KEY:-}" ]]; then
   echo "Error: GEMINI_API_KEY is not set." >&2
   exit 1
@@ -56,8 +64,8 @@ if [[ "$COMMIT_MSG" == Create\ * ]]; then
 fi
 
 export GENERATED_COMMIT_MSG="$COMMIT_MSG"
-echo "Generated $TARGET_FILE with commit message: $COMMIT_MSG"
-
 if [[ -n "${GITHUB_ENV:-}" ]]; then
   printf 'GENERATED_COMMIT_MSG=%s\n' "$COMMIT_MSG" >> "$GITHUB_ENV"
 fi
+
+echo "Generated $TARGET_FILE with commit message: $COMMIT_MSG"
