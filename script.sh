@@ -53,9 +53,12 @@ mkdir -p "$(dirname "$TARGET_FILE")"
 # Run the Python generator script
 "$VENV_PY" "$GEN_SCRIPT" "$PROMPT" -m "$MODEL" -o "$TARGET_FILE"
 
-# Remove the first consumed line from list.txt
-tail -n +2 "$LIST_FILE" > "${LIST_FILE}.tmp"
-mv "${LIST_FILE}.tmp" "$LIST_FILE"
+# 1. Remove the consumed first line from list.txt (your existing step)
+tail -n +2 list.txt > list.txt.tmp && mv list.txt.tmp list.txt
+
+# 2. Replenish list.txt by appending 1 unique task above the trailing comma
+REPO_DOMAIN="AWS Terraform infrastructure"
+"$VENV_BIN/python" scripts/next_task.py "$FIRST_LINE" "$REPO_DOMAIN" || true
 
 # Derive commit message starting from word 2 (strip leading "Create " if present)
 COMMIT_MSG="$PROMPT"
