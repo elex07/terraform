@@ -1,4 +1,3 @@
-networking/subnets/private_subnets.tf|Create Two Private subnets for application workloads
 networking/routing/nat_gateway.tf|Create A NAT gateway for private subnet egress
 networking/routing/route_tables.tf|Create Custom Route tables for public and private tiers
 networking/security/security_groups.tf|Create Web And app security groups with least privilege
