@@ -1,4 +1,3 @@
-networking/routing/nat_gateway.tf|Create A NAT gateway for private subnet egress
 networking/routing/route_tables.tf|Create Custom Route tables for public and private tiers
 networking/security/security_groups.tf|Create Web And app security groups with least privilege
 networking/security/network_acls.tf|Create Stateless Network ACLs for subnet boundaries
@@ -54,3 +53,4 @@ containers/ecs/service_taskdef.tf|Create An ECS Fargate task definition and serv
 serverless/lambda/event_processor.tf|Create A Lambda function with an IAM execution role and log group
 observability/cloudwatch/dashboard.tf|Create A CloudWatch dashboard tracking compute and database metrics
 observability/cloudtrail/audit_trail.tf|Create A CloudTrail trail logging management events to S3
+serverless/stepfunctions/state_machine.tf|Create an AWS Step Functions state machine for distributed workflow orchestration
