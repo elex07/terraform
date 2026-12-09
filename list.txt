@@ -1,4 +1,3 @@
-networking/routing/route_tables.tf|Create Custom Route tables for public and private tiers
 networking/security/security_groups.tf|Create Web And app security groups with least privilege
 networking/security/network_acls.tf|Create Stateless Network ACLs for subnet boundaries
 networking/dns/private_dns.tf|Create Private Route53 hosted zone for internal services
@@ -54,3 +53,4 @@ serverless/lambda/event_processor.tf|Create A Lambda function with an IAM execut
 observability/cloudwatch/dashboard.tf|Create A CloudWatch dashboard tracking compute and database metrics
 observability/cloudtrail/audit_trail.tf|Create A CloudTrail trail logging management events to S3
 serverless/stepfunctions/state_machine.tf|Create an AWS Step Functions state machine for distributed workflow orchestration
+security/shield/advanced_protection.tf|Create AWS Shield Advanced protection for internet-facing ALB
