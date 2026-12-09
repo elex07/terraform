@@ -1,4 +1,3 @@
-networking/security/security_groups.tf|Create Web And app security groups with least privilege
 networking/security/network_acls.tf|Create Stateless Network ACLs for subnet boundaries
 networking/dns/private_dns.tf|Create Private Route53 hosted zone for internal services
 networking/endpoints/s3_endpoint.tf|Create Gateway VPC endpoint for Amazon S3 access
@@ -54,3 +53,4 @@ observability/cloudwatch/dashboard.tf|Create A CloudWatch dashboard tracking com
 observability/cloudtrail/audit_trail.tf|Create A CloudTrail trail logging management events to S3
 serverless/stepfunctions/state_machine.tf|Create an AWS Step Functions state machine for distributed workflow orchestration
 security/shield/advanced_protection.tf|Create AWS Shield Advanced protection for internet-facing ALB
+storage/s3/access_points.tf|Create Cross-region S3 access points for secure multi-tenant bucket access
