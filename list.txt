@@ -1,4 +1,3 @@
-networking/security/network_acls.tf|Create Stateless Network ACLs for subnet boundaries
 networking/dns/private_dns.tf|Create Private Route53 hosted zone for internal services
 networking/endpoints/s3_endpoint.tf|Create Gateway VPC endpoint for Amazon S3 access
 compute/ec2/web_instance.tf|Create An EC2 instance for web tier testing
