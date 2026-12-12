@@ -1,4 +1,3 @@
-networking/endpoints/s3_endpoint.tf|Create Gateway VPC endpoint for Amazon S3 access
 compute/ec2/web_instance.tf|Create An EC2 instance for web tier testing
 compute/ec2/key_pair.tf|Create An SSH key pair for instance access
 compute/autoscaling/launch_template.tf|Create A Launch template with user data bootstrap
@@ -52,3 +51,4 @@ observability/cloudtrail/audit_trail.tf|Create A CloudTrail trail logging manage
 serverless/stepfunctions/state_machine.tf|Create an AWS Step Functions state machine for distributed workflow orchestration
 security/shield/advanced_protection.tf|Create AWS Shield Advanced protection for internet-facing ALB
 storage/s3/access_points.tf|Create Cross-region S3 access points for secure multi-tenant bucket access
+observability/xray/sampling_rules.tf|Create AWS X-Ray sampling rules for distributed tracing
